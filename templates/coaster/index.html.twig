@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des coasters{% endblock %}
+
+{% block body %}
+    <h1>Coasters</h1>
+    <a href="{{ path('app_coaster_new') }}" class="btn btn-primary mb-3">Nouveau coaster</a>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nom</th>
+                <th>Capacité</th>
+                <th>Vitesse</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for coaster in coasters %}
+                <tr>
+                    <td>{{ coaster.id }}</td>
+                    <td>{{ coaster.name }}</td>
+                    <td>{{ coaster.capacity }}</td>
+                    <td>{{ coaster.speed }} km/h</td>
+                    <td>
+                        <a href="{{ path('app_coaster_show', {id: coaster.id}) }}">Voir</a>
+                        <a href="{{ path('app_coaster_edit', {id: coaster.id}) }}">Modifier</a>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="5">Aucun coaster trouvé.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

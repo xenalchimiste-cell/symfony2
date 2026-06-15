@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ coaster.name }}{% endblock %}
+
+{% block body %}
+    <h1>{{ coaster.name }}</h1>
+    <ul class="list-group mb-3">
+        <li class="list-group-item"><strong>ID :</strong> {{ coaster.id }}</li>
+        <li class="list-group-item"><strong>Capacité :</strong> {{ coaster.capacity }}</li>
+        <li class="list-group-item"><strong>Vitesse :</strong> {{ coaster.speed }} km/h</li>
+    </ul>
+    <a href="{{ path('app_coaster_edit', {id: coaster.id}) }}" class="btn btn-warning">Modifier</a>
+    <a href="{{ path('app_coaster_index') }}" class="btn btn-secondary">Retour à la liste</a>
+    {{ include('coaster/_delete_form.html.twig') }}
+{% endblock %}

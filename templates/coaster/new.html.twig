@@ -1,0 +1,9 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouveau coaster{% endblock %}
+
+{% block body %}
+    <h1>Nouveau coaster</h1>
+    {{ include('coaster/_form.html.twig') }}
+    <a href="{{ path('app_coaster_index') }}" class="btn btn-secondary mt-3">Retour</a>
+{% endblock %}

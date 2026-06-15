@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier {{ coaster.name }}{% endblock %}
+
+{% block body %}
+    <h1>Modifier {{ coaster.name }}</h1>
+    {{ include('coaster/_form.html.twig', {'button_label': 'Mettre à jour'}) }}
+    <a href="{{ path('app_coaster_index') }}" class="btn btn-secondary mt-3">Retour</a>
+    {{ include('coaster/_delete_form.html.twig') }}
+{% endblock %}
